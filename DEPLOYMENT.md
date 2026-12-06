@@ -10,10 +10,10 @@ Local defaults allow 100 MB/2,000 pages per PDF, with 50 documents, 1,000 MB and
 
 ## GitHub setup
 
-No repository content has been published. This audit initialized the local Git repository on `main` and staged the reviewed source, documentation, tests, original SVG brand asset and synthetic sample documents. Nothing is committed or connected to a remote. Before publishing, inspect the staged list again.
+The repository is already initialized, committed, and pushed. The initial deployment commit is `942485c` (`Prepare ScholarAI for cloud deployment`).
 
-1. Create a GitHub account if needed, then create an **empty** repository. A private repository is the safer default for coursework and unpublished work. Streamlit Community Cloud supports public or private repositories; private repository access asks Streamlit to create a read-only deploy key. Public repositories expose all tracked source and history.
-2. In PowerShell from the project directory, inspect the repository. This audit already initialized the local repository on `main` and staged the reviewed source/docs/tests/synthetic samples; nothing is committed. If starting from a fresh copy instead, run the initialization command shown here:
+1. The existing repository is [Sidhant-Jadhav/ScholarAI](https://github.com/Sidhant-Jadhav/ScholarAI), public so Streamlit can connect without broad GitHub access to private repositories. Public repositories expose all tracked source and history. If starting from a fresh copy, create an empty repository and choose visibility deliberately.
+2. In PowerShell from the project directory, inspect the existing repository. If starting from a fresh copy instead, initialize it on `main`:
 
    ```powershell
    git status --short
@@ -40,21 +40,26 @@ No repository content has been published. This audit initialized the local Git r
    ```
 
    Verify that the staged list contains only original synthetic demo PDFs, not a textbook, college guideline PDF, `.env`, `secrets.toml`, caches, or `.scholarai_data`.
-5. Commit the reviewed version and add your repository URL:
+5. Commit reviewed changes and push to `main`:
 
    ```powershell
    git commit -m "Prepare ScholarAI for cloud deployment"
-   git remote add origin https://github.com/USERNAME/REPOSITORY.git
    git push -u origin main
    ```
 
-   Replace the URL with your own. If `origin` already exists, inspect it with `git remote -v` rather than adding another remote. Do not push until the staged files and remote are correct.
+   The existing `origin` points to `https://github.com/Sidhant-Jadhav/ScholarAI.git`. Inspect it with `git remote -v` if needed. Do not push until the staged files are correct.
 
 The `.gitignore` excludes `.env`, Streamlit secrets, virtual environments, Python/pytest caches, model caches, uploads, private-document folders, generated FAISS/NumPy indexes, temporary files, and logs. It intentionally keeps the original synthetic sample PDFs. Never commit copyrighted textbooks or the private college guidelines.
 
 ## Streamlit Community Cloud setup
 
-The actual deployment is a manual account action and has not been performed.
+The current hosted deployment is [ScholarAI](https://scholarai-e3npuq7i6ck67ctycypxm5.streamlit.app/) from `Sidhant-Jadhav/ScholarAI`, branch `main`, entry point `app.py`, Python 3.11.18. The repository and app are public, as chosen to avoid granting Streamlit broad access to private repositories.
+
+The initial cloud build installed `requirements.txt` and loaded the MiniLM embedding model. A synthetic 1-page PDF indexed into one chunk and was retrieved with its filename and PDF page 1 citation. A synthetic 2-page question-bank PDF indexed into two chunks and produced four parsed rows. The parser also treated answer-key lines as rows, so question extraction needs a cleaner input format or future parser refinement. A second independent session started with an empty library while the first session held the synthetic PDFs.
+
+The Settings page displays 10 MB/150 pages per PDF, 3 documents/30 MB/500 pages per session, embedding batches 16/8, 10 requests per 10 minutes, 3 questions per batch, 4,000-character questions, 8,000 context characters, and 600 answer tokens. The effective top-k configuration is 4. The displayed values were checked; oversized-file rejection was not exercised. The public URL loaded in a browser, but a separate physical device was not available for testing.
+
+Groq generation has not passed hosted testing. A synthetic Q&A and topic-summary request both produced the retrieval-only fallback and `Groq could not be reached from this server`. The app maps this message to the Groq SDK's `APIConnectionError`. Startup logs show Python 3.11.18, successful dependency installation, and model weights loaded, but no more specific network cause. No credentials were read or printed. Retrieval and citations work; provider-backed answer generation remains a limitation. No paid plan, subscription, or service was activated.
 
 1. Sign in to [Streamlit Community Cloud](https://share.streamlit.io/) with GitHub and authorize the repository you chose above.
 2. Choose **Create app**, select the repository, `main` branch, and `app.py` entry point.
@@ -87,7 +92,7 @@ The actual deployment is a manual account action and has not been performed.
    Without `GROQ_API_KEY`, retrieval-only mode remains available. Use a Groq key only if the model is enabled for the account's free access. Check current Groq model availability and account limits; do not enable paid billing. There is no paid fallback.
 5. Choose the app visibility you intend. Public visibility means anyone with the URL may use the shared Groq credential and consume its quota. The in-memory request limits reduce accidental overuse but are not authentication or abuse protection.
 6. Click **Deploy**. Wait for the build, then test the generated `*.streamlit.app` URL with one synthetic PDF before trying larger documents. The app detects that host and selects cloud limits; the explicit `DEPLOYMENT_MODE` secret also selects them.
-7. Read build/runtime logs from the app's menu in Community Cloud. After changes, commit and push to the selected branch; Cloud redeploys from GitHub. Use the app menu to reboot if needed. Manage visibility and delete the app from the same workspace.
+7. Read build/runtime logs from the app's menu in Community Cloud. After changes, commit and push to `main`; Streamlit automatically redeploys. Open the app in the Streamlit workspace, choose **Manage app**, and use its reboot control to restart. Manage visibility and delete the app from the same workspace.
 
 Community Cloud is free to use under its terms, but its available CPU/RAM can vary. Streamlit currently documents approximate resource limits of 0.078–2 CPU cores and 690 MB–2.7 GB memory (as of February 2024, subject to change). The Sentence Transformers/PyTorch model is memory-heavy for a small host; the conservative limits do not guarantee that the model and every PDF will fit the instance assigned to an app. Lower cloud limits if the app exceeds its resources. Do not claim this app is deployed until you have launched and tested it yourself.
 
