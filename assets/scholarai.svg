@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ScholarAI mark">
+  <rect width="64" height="64" rx="14" fill="#4338CA"/>
+  <path d="M13 20c8-3 15-1 19 3v25c-5-4-12-6-19-3V20Zm38 0c-8-3-15-1-19 3v25c5-4 12-6 19-3V20Z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M18 27c4-1 8 0 11 2M18 34c4-1 8 0 11 2m17-9c-4-1-8 0-11 2m11 5c-4-1-8 0-11 2" fill="none" stroke="#C7D2FE" stroke-width="2" stroke-linecap="round"/>
+</svg>

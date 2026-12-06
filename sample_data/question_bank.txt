@@ -1,0 +1,6 @@
+Module 1
+1. Explain the main fields in a network packet header. (5 marks)
+2. Differentiate link-state and distance-vector routing. (8 marks)
+Module 2
+1. Describe the TCP three-way handshake. (5 marks)
+2. Explain the purpose of the UDP handshake. (2 marks)

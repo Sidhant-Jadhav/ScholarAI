@@ -1,0 +1,6 @@
+[
+  {"question": "What are two fields of a packet header?", "answerable": true, "expected_terms": ["source", "destination"], "page": 1},
+  {"question": "What is the benefit of link-state routing?", "answerable": true, "expected_terms": ["topology", "shortest"], "page": 2},
+  {"question": "Which protocol uses a three-way handshake?", "answerable": true, "expected_terms": ["tcp", "syn"], "page": 3},
+  {"question": "What is the capital of Mars?", "answerable": false, "expected_terms": [], "page": null}
+]

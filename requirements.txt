@@ -1,0 +1,10 @@
+# Runtime dependencies verified in the local Python 3.11 environment.
+streamlit==1.68.0
+pymupdf==1.28.2
+sentence-transformers==5.7.0
+faiss-cpu==1.16.1
+numpy==1.26.4
+pandas==2.3.3
+pyarrow==19.0.1
+python-dotenv==1.2.4
+openai==2.54.0
